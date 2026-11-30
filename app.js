@@ -1,7 +1,7 @@
 const http = require("http");
 
 function getMessage() {
-  return "Hello Students! CI/CD is working.";
+  return "Welcome to Automated DevOps Deployment!";
 }
 
 const server = http.createServer((req, res) => {
