@@ -1,0 +1,13 @@
+{
+  "name": "oracle-cicd-demo",
+  "version": "1.0.0",
+  "description": "A classroom demonstration of separate CI and CD pipelines using GitHub Actions, Docker Hub and an Oracle Cloud VM.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,57 @@
+name: CD Pipeline
+
+# This workflow is triggered when the separate CI workflow completes.
+# Keep this workflow on the repository's default branch.
+on:
+  workflow_run:
+    workflows:
+      - CI Pipeline
+    types:
+      - completed
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy the exact image built by CI to Oracle VM
+        uses: appleboy/ssh-action@v1.2.2
+        env:
+          IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        with:
+          host: ${{ secrets.ORACLE_HOST }}
+          username: ${{ secrets.ORACLE_USER }}
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          envs: IMAGE_TAG,DOCKERHUB_USERNAME,DOCKERHUB_TOKEN
+          script: |
+            set -eu
+
+            IMAGE="$DOCKERHUB_USERNAME/oracle-cicd-demo:$IMAGE_TAG"
+
+            echo "$DOCKERHUB_TOKEN" | sudo docker login \
+              --username "$DOCKERHUB_USERNAME" \
+              --password-stdin
+
+            sudo docker pull "$IMAGE"
+
+            # Replace the existing container. A brief interruption is possible.
+            sudo docker rm -f oracle-cicd-demo >/dev/null 2>&1 || true
+
+            sudo docker run -d \
+              --name oracle-cicd-demo \
+              --restart unless-stopped \
+              -p 80:3000 \
+              "$IMAGE"
+
+            sudo docker logout
+            echo "Deployment completed: $IMAGE"
