@@ -1,5 +1,5 @@
 # Oracle Cloud CI/CD Demo: Separate CI and CD Pipelines
-
+ 
 A beginner-friendly classroom project demonstrating **two separate GitHub Actions workflows**:
 
 - **CI (Continuous Integration):** tests the Node.js application, builds a Docker image, and publishes it to Docker Hub.
