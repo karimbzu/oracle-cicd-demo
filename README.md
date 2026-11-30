@@ -238,7 +238,7 @@ Do not upload the `.pub` file as the private-key secret.
 ## 9. Understand and run the CI pipeline
 
 The CI workflow is `.github/workflows/ci.yml`.
-
+ 
 It runs on pushes to `main` and pull requests targeting `main`.
 
 On a push to `main`, it:
