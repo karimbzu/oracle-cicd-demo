@@ -64,3 +64,4 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/oracle-cicd-demo:${{ github.sha }}
             ${{ secrets.DOCKERHUB_USERNAME }}/oracle-cicd-demo:latest
+ 
