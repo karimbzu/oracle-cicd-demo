@@ -1,6 +1,7 @@
 # Oracle Cloud CI/CD Demo: Separate CI and CD Pipelines
  
 A beginner-friendly classroom project demonstrating from my own brach **two separate GitHub Actions workflows**:
+A beginner-friendly classroom project demonstrating **two separate GitHub Actions workflows**:
 
 - **CI (Continuous Integration):** tests the Node.js application, builds a Docker image, and publishes it to Docker Hub.
 - **CD (Continuous Deployment):** starts only after the CI workflow completes successfully, connects to an Oracle Cloud Ubuntu VM over SSH, pulls the exact image built for that commit, and replaces the running container.
@@ -238,7 +239,7 @@ Do not upload the `.pub` file as the private-key secret.
 ## 9. Understand and run the CI pipeline
 
 The CI workflow is `.github/workflows/ci.yml`.
-
+ 
 It runs on pushes to `main` and pull requests targeting `main`.
 
 On a push to `main`, it:
